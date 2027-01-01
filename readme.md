@@ -9,6 +9,7 @@ In this project, I deployed a single EC2 instance on AWS using Terraform to host
 - **Terraform**: Infrastructure as Code tool to provision and manage resources.
 - **Apache HTTP Server**: Web server software installed via user data to serve the HTML content.
 
+
 ```mermaid
 graph TD
     USER[User / Browser] -->|HTTP Request (Port 80)| IGW(Internet Gateway)
