@@ -12,17 +12,11 @@ In this project, I deployed a single EC2 instance on AWS using Terraform to host
 
 ```mermaid
 graph TD
-    USER[User / Browser] -->|HTTP Request (Port 80)| IGW(Internet Gateway)
-    IGW --> SG{Security Group (Port 80 Allowed)}
-    SG --> EC2[EC2 Instance (t3.micro)]
-    subgraph AWS Cloud [AWS Cloud (ap-south-2)]
-        SG
-        EC2
-    end
-    subgraph Apache Server [User Data Initialization]
-        EC2 --> Apache[Install & Start Apache]
-        Apache --> HTML[Serve index.html]
-    end
+    USER[User] --> IGW[Internet Gateway]
+    IGW --> SG[Security Group Port 80]
+    SG --> EC2[EC2 Instance]
+    EC2 --> Apache[Apache Web Server]
+    Apache --> HTML[Serve Webpage]
 ```
 
 ## Prerequisites
