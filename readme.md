@@ -8,6 +8,7 @@ This technical report documents the automated provisioning of a scalable web ser
 ## Architecture Topology & Infrastructure Design
 The deployed architecture represents a standard single-tier public web application topology designed for rapid deployment and testing.
 
+
 ```mermaid
 graph TD
     User([External Client / Browser]) -->|HTTP (TCP Port 80)| IGW[AWS Internet Gateway]
