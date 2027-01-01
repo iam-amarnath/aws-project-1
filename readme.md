@@ -78,4 +78,10 @@ Initially, I could not access the instance via its public IP. To fix this, I upd
 
 Finally, I navigated to `http://<YOUR-PUBLIC-IP>` in my browser and successfully verified that the page displayed **"Hello from Amarnath-Terraform!"**.
 
+## Cleanup Note
+To avoid ongoing AWS costs after testing is complete, I can remove all created resources by running:
+```bash
+terraform destroy
+```
+
 ***
