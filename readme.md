@@ -11,19 +11,13 @@ The deployed architecture represents a standard single-tier public web applicati
 
 ```mermaid
 graph TD
-    User([External Client / Browser]) -->|HTTP (TCP Port 80)| IGW[AWS Internet Gateway]
-    IGW --> Route[VPC Route Table]
-    Route --> Subnet[Public Subnet (Availability Zone)]
-    subgraph Security Boundary [Network Security Layer]
-        SG[Custom Security Group]
-    end
-    Subnet --> SG
-    SG --> EC2[Amazon EC2 Instance t3.micro]
-    subgraph Compute & Provisioning [Initialization Phase]
-        EC2 --> UserData[User Data bootstrapping]
-        UserData --> Apache[Apache HTTPd Service]
-    end
-    Apache --> Content[/var/www/html/index.html/]
+    USER["User / Browser"] -->|HTTP Port 80| IGW["AWS Internet Gateway"]
+    IGW --> VPC["VPC Route Table"]
+    VPC --> Subnet["Public Subnet"]
+    Subnet --> SG["Security Group"]
+    SG --> EC2["EC2 Instance (t3.micro)"]
+    EC2 --> Apache["Apache HTTP Server"]
+    Apache --> HTML["Serve index.html"]
 ```
 
 ### Component Breakdown:
